@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const handlebars = require('handlebars');
 const root = path.join(__dirname, '..');
-for (const name of ['login', 'default', 'default3', 'default-mobile', 'player']) {
+for (const name of ['login', 'login2', 'default', 'default3', 'default-mobile', 'player']) {
   test(`${name}: template compiles and migrated copy stays branded`, () => {
     const source = fs.readFileSync(path.join(root, 'views', name + '.handlebars'), 'utf8');
     assert.doesNotThrow(() => handlebars.precompile(source));
