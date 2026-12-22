@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Modified by Chibitek, 2026-12-22: Beacon product copy; protocol identifiers retained. -->
 <html lang="en" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -168,7 +169,7 @@
             </div>
             <p id="logoutControl"><span id=logoutControlSpan class="logoncontrolspan"></span><span id=idleTimeoutNotify style="color:yellow"></span></p>
             <div class=textnewui id=textnewui onmouseup=toggleBootstrapUIMode() onkeypress="if (event.key=='Enter') { toggleBootstrapUIMode(); }">
-                <b>Try the new MeshCentral UI</b>
+                <b>Try the new Beacon interface</b>
             </div>
         </div>
         <div id="page_leftbar">
@@ -3112,10 +3113,10 @@
                             if (warn != '') { x += '<div style=color:red>' + warn + ' ' + "The current version is being kept." + '</div>'; }
                         }
                         if (((message.tags.current == message.tags.latest) && (message.tags.current == message.tags.stable)) || ((features & 2048) == 0)) {
-                            setDialogMode(2, "MeshCentral Version", 1, null, x);
+                            setDialogMode(2, "Beacon Remote Version", 1, null, x);
                         } else {
                             x += '<hr />' + "Check and click OK to start server self-update.";
-                            setDialogMode(2, "MeshCentral Version", 3, server_showVersionDlgEx, x, message.tags);
+                            setDialogMode(2, "Beacon Remote Version", 3, server_showVersionDlgEx, x, message.tags);
                             server_showVersionDlgUpdate();
                         }
                     }
@@ -3129,7 +3130,7 @@
                             var x = '<div class="dialogText dialogTextLog"><pre id=d2ServerErrorsLogPre>' + EscapeHtml(message.data) + '</pre></div>';
                             x += '<br /><div style=float:right><img src=images/link4.png height=10 width=10 title="' + "Download error log" + '" style=cursor:pointer onclick=d2CopyServerErrorsToClip()></div>';
                             x += '<div><label><input id=d2clearErrorsCheck type=checkbox onclick=server_showErrorsDlgUpdate() /> ' + "Check and click OK to clear error log." + '</label></div>';
-                            setDialogMode(2, "MeshCentral Server Errors", 3, server_showErrorsDlgEx, x);
+                            setDialogMode(2, "Beacon Remote Server Errors", 3, server_showErrorsDlgEx, x);
                             server_showErrorsDlgUpdate();
                         }
                     }
@@ -4385,7 +4386,7 @@
             x += '<label><input id=d2c13 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('windowsfirewall') >= 0)?' checked':'') + '>' + "Windows Firewall" + '</label><br />';
             x += '<label><input id=d2c14 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('lastbootuptime') >= 0)?' checked':'') + '>' + "Last Boot Up Time" + '</label><br />';
             x += '<label><input id=d2c16 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('idletime') >= 0)?' checked':'') + '>' + "Idle Time" + '</label><br />';
-            x += '<label><input id=d2c1 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('links') >= 0)?' checked':'') + '>' + "MeshCentral Router Links" + '</label><br />';
+            x += '<label><input id=d2c1 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('links') >= 0)?' checked':'') + '>' + "Beacon Router Links" + '</label><br />';
             x += '<label><input id=d2c2 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('user') >= 0)?' checked':'') + '>' + "Logged in users" + '</label><br />';
             x += '<label><input id=d2c3 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('ip') >= 0)?' checked':'') + '>' + "Agent IP address" + '</label><br />';
             x += '<label><input id=d2c18 type=checkbox' + ((deviceViewSettings.devsCols.indexOf('wan') >= 0)?' checked':'') + '>' + "WAN IP address" + '</label><br />';
@@ -6330,7 +6331,7 @@
             var op = Q('d2deviceop').value, title = Q('dp2notifyTitle').value, msg = Q('d2notifyMsg').value, chkNodeIds = getCheckedDevices(), timeout = parseFloat(Q('d2notifyTimeout').value);
             if (msg.length == 0) return;
             if (title == '') { title = decodeURIComponent('{{{extitle}}}'); }
-            if (title == '') { title = "MeshCentral"; }
+            if (title == '') { title = "Beacon"; }
             if (isNaN(timeout)) { timeout = 2; }
             if (op == 1) { // MessageBox
                 for (var i = 0; i < chkNodeIds.length; i++) { meshserver.send({ action: 'msg', type: 'messagebox', nodeid: chkNodeIds[i], title: title, msg: msg, timeout: (timeout * 60000) }); }
@@ -8742,7 +8743,7 @@
 
         function deviceMessageFunctionEx() {
             var title = decodeURIComponent('{{{extitle}}}'), timeout = parseFloat(Q('d2devTimeout').value);
-            if (title == '') { title = "MeshCentral"; }
+            if (title == '') { title = "Beacon"; }
             if(isNaN(timeout)){ timeout = 2; }
             if (currentNode.pmt == 1) {
                 meshserver.send({ action: 'pushmessage', nodeid: currentNode._id, title: title, msg: Q('d2devMessage').value });
@@ -8804,7 +8805,7 @@
             var op = Q('d2deviceop').value, title = Q('dp2notifyTitle').value, msg = Q('d2notifyMsg').value, timeout = parseFloat(Q('d2notifyTimeout').value);
             if (msg.length == 0) return;
             if (title == '') { title = decodeURIComponent('{{{extitle}}}'); }
-            if (title == '') { title = "MeshCentral"; }
+            if (title == '') { title = "Beacon"; }
             if(isNaN(timeout)){ timeout = 2; }
             if (op == 1) { // MessageBox
                 meshserver.send({ action: 'msg', type: 'messagebox', nodeid: currentNode._id, title: title, msg: msg, timeout: (timeout * 60000) });
@@ -15303,7 +15304,7 @@
 
         function server_showVersionDlg() {
             if (xxdialogMode) return false;
-            setDialogMode(2, "MeshCentral Version", 1, null, "Loading...", 'MeshCentralServerUpdate');
+            setDialogMode(2, "Beacon Remote Version", 1, null, "Loading...", 'MeshCentralServerUpdate');
             meshserver.send({ action: 'serverversion' });
             return false;
         }

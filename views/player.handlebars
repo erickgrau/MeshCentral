@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Modified by Chibitek, 2026-12-22: Beacon player copy; recording format retained. -->
 <html lang="en" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -433,8 +434,8 @@
             x += addInfo("NodeID", recFileMetadata.nodeid);
             if (recFileMetadata.protocol) {
                 var p = recFileMetadata.protocol;
-                if (p == 1) { p = "MeshCentral Terminal"; }
-                else if (p == 2) { p = "MeshCentral Desktop"; }
+                if (p == 1) { p = "Beacon Terminal"; }
+                else if (p == 2) { p = "Beacon Desktop"; }
                 else if (p == 6) { p = "Admin PowerShell"; }
                 else if (p == 8) { p = "User Shell"; }
                 else if (p == 9) { p = "User PowerShell"; }
@@ -442,7 +443,7 @@
                 else if (p == 101) { p = "Intel&reg; AMT Redirection"; }
                 else if ((p == 102) || (p == 200 && recFileMetadata.bpp != null)) { p = "Intel&reg; AMT KVM"; }
                 else if (p == 200) { p = "MeshMessenger"; }
-                else if (p == 5) { p = "MeshCentral Files"; }
+                else if (p == 5) { p = "Beacon Files"; }
                 x += addInfoNoEsc("Protocol", p);
             }
             var encQualityStr = "2 byte-per-pixel";
@@ -632,7 +633,7 @@
                 processFileTransferBlock(type, flags, time, data);
             }
 
-            // MeshCentral Terminal options
+            // Beacon Terminal options
             if ((type == 2) && !flagBinary && flagUser && (data.length > 2) && (data[0] == '{')) {
                 var parsed = null;
                 try { parsed = JSON.parse(data); } catch (ex) { }
@@ -645,7 +646,7 @@
             if ((type == 2) && flagBinary && !flagUser) {
                 // Device --> User data
                 if (recFileProtocol == 1) {
-                    // MeshCentral Terminal
+                    // Beacon Terminal
                     writeXTerm(data);
                 } else if (recFileProtocol == 2) {
                     // MeshCentral Remote Desktop
@@ -782,7 +783,7 @@
             if (fileBreadcrumbDiv == null) { fileBreadcrumbDiv = Q('fileBreadcrumb'); }
             if (fileBreadcrumbDiv == null) return;
             var crumb = (fileCurrentPath != null) ? fileCurrentPath : "(root)";
-            fileBreadcrumbDiv.innerHTML = '<span style="color:#6fb3e2;font-weight:bold;">' + "MeshCentral File Session" + '</span>' +
+            fileBreadcrumbDiv.innerHTML = '<span style="color:#6fb3e2;font-weight:bold;">' + "Beacon File Session" + '</span>' +
                 '<span style="margin-left:10px;color:#cfcfcf;border-left:1px solid #333;padding-left:10px;">' + EscapeHtml(crumb) + '</span>' +
                 '<span style="margin-left:10px;color:#66BB6A;border-left:1px solid #333;padding-left:10px;">' + "Uploaded:" + ' ' + fileTotalUploaded + ' ' + "file(s)" + ', ' + formatFileSize(fileTotalUploadedBytes) + '</span>' +
                 '<span style="margin-left:10px;color:#42A5F5;border-left:1px solid #333;padding-left:10px;">' + "Downloaded:" + ' ' + fileTotalDownloaded + ' ' + "file(s)" + ', ' + formatFileSize(fileTotalDownloadedBytes) + '</span>' +
@@ -945,7 +946,7 @@
             QH('timespan', '00:00:00');
             QV('metadatadiv', true);
             if (urlargs.stream == null) {
-                QH('metadatadiv', '<span style=\"font-size:28px\">MeshCentral Session Player</span><br /><br /><span style=color:gray>' + "Drag & drop a .mcrec file or click \"Open File...\"" + '</span>');
+                QH('metadatadiv', '<span style=\"font-size:28px\">Beacon Session Player</span><br /><br /><span style=color:gray>' + "Drag & drop a .mcrec file or click \"Open File...\"" + '</span>');
             } else {
                 QH('metadatadiv', '');
             }
