@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "cert": "remote.beacon.chieos.com",
+    "port": 8080,
+    "portBind": "0.0.0.0",
+    "aliasPort": 443,
+    "redirPort": 0,
+    "mpsPort": 0,
+    "tlsOffload": true,
+    "sessionSecure": true,
+    "WANonly": true,
+    "exactPorts": true,
+    "selfUpdate": false,
+    "amtManager": false,
+    "allowFraming": false,
+    "allowLoginToken": false,
+    "noAgentUpdate": true,
+    "autoBackup": { "backupPath": "/state/backups", "backupIntervalHours": 24, "keepLastDaysBackup": 7 }
+  },
+  "domains": {
+    "": {
+      "title": "Beacon Remote",
+      "title2": "Chibitek",
+      "newAccounts": false,
+      "certUrl": "https://remote.beacon.chieos.com",
+      "welcomeText": "Remote desktop, terminal and file access for devices managed in Beacon.",
+      "hide": 4,
+      "agentCustomization": {
+        "displayName": "Beacon Remote",
+        "description": "Beacon Remote agent by Chibitek",
+        "companyName": "Chibitek",
+        "serviceName": "beaconremote",
+        "fileName": "beaconremote"
+      }
+    }
+  }
+}
