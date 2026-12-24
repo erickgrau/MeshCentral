@@ -2,7 +2,7 @@
 
 Source baseline: upstream release 1.3.2, commit 01f2d97fd818bbc7c7bb61a0d93c580e8eb10ba4.
 Existing fork: erickgrau/MeshCentral. Local branch: Dev_Erick-beacon-remote-foundation.
-Existing fork master is preserved. No production remote support is deployed by this work.
+Existing fork master is preserved. Production relay: Railway service beacon-remote (Dockerfile + beacon-prod/config.json), hostname remote.beacon.chieos.com, state volume at /state.
 
 Node.js server with Handlebars views, native endpoint helpers in separate upstream
 projects. package-lock.json pins server dependencies. Beacon tooling at
